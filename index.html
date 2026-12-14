@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MA-TEEM">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>MA-TEEM AI TRADER</title>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="logo">M</div><div><b>MA-TEEM</b><small>AI TRADER</small></div></div>
+    <span class="pill" id="connection">در حال اتصال…</span>
+  </header>
+  <main>
+    <section class="hero card">
+      <div class="row between"><span class="muted">BTC / USDT</span><span class="muted">بازار اسپات · تایم‌فریم ۴ ساعته</span></div>
+      <div class="price" id="price">—</div>
+      <div class="row between"><span id="change" class="muted">در حال دریافت قیمت…</span><span class="muted" id="updated">—</span></div>
+      <div class="chart-wrap"><canvas id="chart" height="180" aria-label="نمودار قیمت بیت‌کوین"></canvas></div>
+    </section>
+
+    <section class="grid">
+      <div class="card metric"><small>EMA 20</small><b id="ema20">—</b></div>
+      <div class="card metric"><small>EMA 50</small><b id="ema50">—</b></div>
+      <div class="card metric"><small>RSI 14</small><b id="rsi">—</b></div>
+      <div class="card metric"><small>ATR 14</small><b id="atr">—</b></div>
+    </section>
+
+    <section class="card signal">
+      <div class="row between"><h2>تحلیل و سیگنال</h2><span class="pill" id="signalTag">در حال تحلیل</span></div>
+      <p id="signalText" class="muted">داده‌های بازار در حال بارگذاری هستند.</p>
+      <div class="grid two">
+        <div><small>ورود فرضی</small><b id="entry">—</b></div>
+        <div><small>حد ضرر</small><b id="stop">—</b></div>
+        <div><small>حد سود</small><b id="target">—</b></div>
+        <div><small>ریسک اسمی</small><b>۰٫۵٪</b></div>
+      </div>
+      <button id="paperBuy" class="primary" disabled>ثبت معامله آزمایشی</button>
+    </section>
+
+    <section class="card">
+      <div class="row between"><h2>حساب آزمایشی</h2><span class="pill blue">Paper Trading</span></div>
+      <div class="grid two">
+        <div><small>موجودی</small><b id="balance">$100.00</b></div>
+        <div><small>سود/زیان بسته‌شده</small><b id="pnl">$0.00</b></div>
+        <div><small>معامله باز</small><b id="openTrade">نداری</b></div>
+        <div><small>تعداد معاملات</small><b id="tradeCount">۰</b></div>
+      </div>
+      <button id="closeTrade" class="secondary" disabled>بستن معامله آزمایشی با قیمت فعلی</button>
+      <button id="reset" class="textbtn">بازنشانی حساب آزمایشی</button>
+    </section>
+
+    <section class="card">
+      <div class="row between"><h2>تاریخچه معاملات</h2><span class="muted" id="historyCount">۰ مورد</span></div>
+      <div id="history" class="history empty">هنوز معامله‌ای ثبت نشده است.</div>
+    </section>
+    <p class="disclaimer">این ابزار آموزشی و آزمایشی است؛ سیگنال‌ها تضمین سود نیستند. هیچ سفارش واقعی ارسال نمی‌شود. اطلاعات بازار از منبع عمومی دریافت می‌شود و ممکن است با تأخیر یا قطعی همراه باشد.</p>
+  </main>
+  <nav class="bottom"><span>◉ داشبورد</span><span>◈ تحلیل بازار</span><span>▣ حساب آزمایشی</span></nav>
+  <div id="toast" role="status" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
